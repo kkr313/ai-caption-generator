@@ -1,12 +1,9 @@
 import React, { useState } from 'react';
 import { useDropzone } from 'react-dropzone';
-import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
-import { storage, db } from '../firebase';
-import { useAuth } from '../context/AuthContext';
+import { suggestSongs } from '../services/groqService';
+import { processMedia } from '../services/mediaService';
 
 const SongSuggestion = () => {
-  const { currentUser } = useAuth();
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -16,17 +13,21 @@ const SongSuggestion = () => {
   const [mood, setMood] = useState('happy');
   const [error, setError] = useState('');
 
-  const onDrop = (acceptedFiles) => {
+  const onDrop = async (acceptedFiles) => {
     const selectedFile = acceptedFiles[0];
     setFile(selectedFile);
     
-    // Create preview URL
-    const previewUrl = URL.createObjectURL(selectedFile);
-    setPreview(previewUrl);
-    
-    // Reset songs when new file is uploaded
-    setSongs([]);
-    setError('');
+    // Create preview URL using processMedia
+    try {
+      const previewUrl = await processMedia(selectedFile);
+      setPreview(previewUrl);
+      
+      // Reset songs when new file is uploaded
+      setSongs([]);
+      setError('');
+    } catch (error) {
+      setError('Error processing media: ' + error.message);
+    }
   };
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
@@ -39,7 +40,7 @@ const SongSuggestion = () => {
     maxSize: 10485760, // 10MB
   });
 
-  const generateSongSuggestions = async () => {
+  const generateAISongSuggestions = async () => {
     if (!file) {
       setError('Please upload an image or video first.');
       return;
@@ -48,46 +49,32 @@ const SongSuggestion = () => {
     try {
       setLoading(true);
       setError('');
-
-      // Upload file to Firebase Storage
-      const fileRef = ref(storage, `uploads/${currentUser.uid}/${Date.now()}-${file.name}`);
-      await uploadBytes(fileRef, file);
-      const fileUrl = await getDownloadURL(fileRef);
-
-      // In a real application, you would call an AI service here
-      // For demo purposes, we'll simulate AI-generated song suggestions
-      setTimeout(() => {
-        const mockSongs = generateMockSongs(platform, genre, mood);
-        setSongs(mockSongs);
-        
-        // Save to Firestore
-        saveToFirestore(fileUrl, mockSongs);
-        
-        setLoading(false);
-      }, 2000);
-
+      
+      // Determine media type
+      const mediaType = file.type.startsWith('image/') ? 'image' : 'video';
+      
+      // Generate song suggestions using Groq API
+      const songSuggestions = await suggestSongs(preview, mediaType, mood, genre);
+      setSongs(songSuggestions.map(song => ({
+        title: song.title || song,
+        artist: song.artist || 'Unknown',
+        duration: song.duration || '3:30',
+        link: song.link || '#'
+      })));
+      
+      setLoading(false);
     } catch (error) {
       console.error('Error generating song suggestions:', error);
       setError('Failed to generate song suggestions. Please try again.');
       setLoading(false);
+      
+      // Fallback to mock songs if API fails
+      const mockSongs = generateMockSongs(platform, genre, mood);
+      setSongs(mockSongs);
     }
   };
 
-  const saveToFirestore = async (fileUrl, generatedSongs) => {
-    try {
-      await addDoc(collection(db, 'songs'), {
-        userId: currentUser.uid,
-        fileUrl,
-        platform,
-        genre,
-        mood,
-        songs: generatedSongs,
-        createdAt: serverTimestamp(),
-      });
-    } catch (error) {
-      console.error('Error saving to Firestore:', error);
-    }
-  };
+  // Removed saveToFirestore as it's now handled by mediaService
 
   const generateMockSongs = (platform, genre, mood) => {
     // This would be replaced with actual AI-generated song suggestions
@@ -231,7 +218,7 @@ const SongSuggestion = () => {
           </div>
           
           <button
-            onClick={generateSongSuggestions}
+            onClick={generateAISongSuggestions}
             disabled={!file || loading}
             className={`w-full mt-6 py-3 px-4 rounded-md text-white font-medium ${!file || loading ? 'bg-gray-400 cursor-not-allowed' : 'bg-secondary hover:bg-opacity-90'}`}
           >

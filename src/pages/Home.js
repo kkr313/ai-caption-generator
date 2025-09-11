@@ -1,13 +1,12 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
 import { FaInstagram, FaTiktok, FaYoutube, FaWhatsapp, FaTwitter, FaMagic, FaGlobe, FaMusic, FaRegLightbulb, FaRegStar, FaRegClock, FaRocket } from 'react-icons/fa';
 import { SiThreads } from 'react-icons/si';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 
 const Home = () => {
-  const { currentUser } = useAuth();
+  // No authentication needed anymore
   
   useEffect(() => {
     AOS.init({
@@ -65,11 +64,10 @@ const Home = () => {
               Upload your <span className="text-pink-400 font-semibold">image</span> or <span className="text-indigo-400 font-semibold">video</span>, and let our AI generate perfect captions and song suggestions for your social media posts.
             </p>
             
-            <div className="relative group">
-              <div className="absolute -inset-0.5 bg-gradient-to-r from-pink-500 to-indigo-500 rounded-full opacity-75 blur-sm group-hover:opacity-100 transition duration-500 group-hover:duration-200 animate-pulse-slow"></div>
+            <div className="relative">
               <Link 
-                to={currentUser ? "/dashboard" : "/login"} 
-                className="relative bg-black text-white font-bold py-5 px-12 rounded-full hover:shadow-[0_0_30px_rgba(236,72,153,0.7)] hover:scale-105 transition-all duration-300 text-xl inline-flex items-center"
+                to="/dashboard" 
+                className="bg-white text-black font-bold py-5 px-12 rounded-full hover:bg-gray-100 hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:scale-105 transition-all duration-300 text-xl inline-flex items-center border-2 border-white/20 backdrop-blur-sm"
               >
                 <FaMagic className="mr-3" /> Start Creating for Free
               </Link>
@@ -98,6 +96,48 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Demo Section */}
+      <section className="w-full py-20 relative z-10">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16" data-aos="fade-up">
+            <div className="inline-block mb-4">
+              <div className="relative">
+                <div className="absolute -inset-1 bg-gradient-to-r from-pink-500 to-indigo-500 rounded-lg blur-sm opacity-75"></div>
+                <div className="relative bg-black px-6 py-2 rounded-lg border border-white/10">
+                  <span className="text-white font-semibold">TRY IT NOW</span>
+                </div>
+              </div>
+            </div>
+            <h2 className="text-3xl md:text-5xl font-bold mb-4 text-textLight">
+              See the <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 animate-gradient">AI Magic</span> in Action
+            </h2>
+            <p className="text-xl text-gray-400 max-w-3xl mx-auto">Upload your image or video and let our AI generate perfect captions and song suggestions.</p>
+          </div>
+          
+          <div className="max-w-4xl mx-auto bg-black/40 backdrop-blur-xl p-8 md:p-12 rounded-3xl border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.3)] relative overflow-hidden" data-aos="fade-up">
+            {/* Glow effects */}
+            <div className="absolute -top-20 -right-20 w-40 h-40 bg-pink-500/30 rounded-full filter blur-3xl"></div>
+            <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-indigo-500/30 rounded-full filter blur-3xl"></div>
+            
+            {/* Grid lines */}
+            <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
+            
+            <div className="relative z-10">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold mb-6 text-textLight">Upload Your Media</h3>
+                <p className="text-gray-400 mb-8">Upload an image or video to generate AI-powered captions and song suggestions.</p>
+                  <Link 
+                    to="/caption-generator" 
+                    className="bg-gradient-to-r from-pink-500 to-indigo-500 text-white font-bold py-4 px-10 rounded-full hover:shadow-[0_0_30px_rgba(236,72,153,0.7)] hover:scale-105 transition-all duration-300 inline-flex items-center"
+                  >
+                    <FaMagic className="mr-2" /> Try Caption Generator
+                  </Link>
+                </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
       {/* Features Section */}
       <section className="w-full py-20 relative z-10">
         <div className="container mx-auto px-4">
@@ -258,7 +298,7 @@ const Home = () => {
               <div className="relative group inline-block">
                 <div className="absolute -inset-0.5 bg-gradient-to-r from-pink-500 to-indigo-500 rounded-full opacity-75 blur-sm group-hover:opacity-100 transition duration-500 group-hover:duration-200 animate-pulse-slow"></div>
                 <Link 
-                  to={currentUser ? "/dashboard" : "/login"} 
+                  to="/dashboard" 
                   className="relative bg-black text-white font-bold py-5 px-12 rounded-full hover:shadow-[0_0_30px_rgba(236,72,153,0.7)] hover:scale-105 transition-all duration-300 text-xl inline-flex items-center"
                 >
                   <FaMagic className="mr-3" /> Get Started for Free

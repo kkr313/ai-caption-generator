@@ -1,31 +1,18 @@
 import React from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import './App.css';
-
-// Context
-import { useAuth } from './context/AuthContext';
 
 // Layout Components
 import Navbar from './components/layout/Navbar';
 
 // Pages
 import Home from './pages/Home';
-import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import CaptionGenerator from './pages/CaptionGenerator';
 import SongSuggestion from './pages/SongSuggestion';
 import Profile from './pages/Profile';
 
-// Protected Route Component
-const ProtectedRoute = ({ children }) => {
-  const { currentUser } = useAuth();
-  
-  if (!currentUser) {
-    return <Navigate to="/login" />;
-  }
-  
-  return children;
-};
+// No authentication required
 
 function App() {
   return (
@@ -34,38 +21,22 @@ function App() {
       <main className="flex-grow">
             <Routes>
               <Route path="/" element={<Home />} />
-              <Route path="/login" element={<Login />} />
+
               <Route 
                 path="/dashboard" 
-                element={
-                  <ProtectedRoute>
-                    <Dashboard />
-                  </ProtectedRoute>
-                } 
+                element={<Dashboard />} 
               />
               <Route 
                 path="/caption-generator" 
-                element={
-                  <ProtectedRoute>
-                    <CaptionGenerator />
-                  </ProtectedRoute>
-                } 
+                element={<CaptionGenerator />} 
               />
               <Route 
                 path="/song-suggestion" 
-                element={
-                  <ProtectedRoute>
-                    <SongSuggestion />
-                  </ProtectedRoute>
-                } 
+                element={<SongSuggestion />} 
               />
               <Route 
                 path="/profile" 
-                element={
-                  <ProtectedRoute>
-                    <Profile />
-                  </ProtectedRoute>
-                } 
+                element={<Profile />} 
               />
             </Routes>
       </main>

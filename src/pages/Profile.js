@@ -1,9 +1,13 @@
 import React, { useState } from 'react';
-import { useAuth } from '../context/AuthContext';
 import { FaInstagram, FaTiktok, FaYoutube, FaFacebook } from 'react-icons/fa';
 
 const Profile = () => {
-  const { currentUser, logOut } = useAuth();
+  // Mock user data
+  const mockUser = {
+    displayName: 'Demo User',
+    email: 'demo@example.com',
+    photoURL: 'https://via.placeholder.com/150'
+  };
   const [connectedAccounts, setConnectedAccounts] = useState({
     instagram: false,
     tiktok: false,
@@ -28,27 +32,22 @@ const Profile = () => {
         <div className="md:col-span-1">
           <div className="bg-white p-6 rounded-lg shadow-md">
             <div className="flex flex-col items-center">
-              {currentUser?.photoURL ? (
+              {mockUser?.photoURL ? (
                 <img 
-                  src={currentUser.photoURL} 
+                  src={mockUser.photoURL} 
                   alt="Profile" 
                   className="w-24 h-24 rounded-full mb-4"
                 />
               ) : (
                 <div className="w-24 h-24 rounded-full bg-primary text-white flex items-center justify-center text-2xl font-bold mb-4">
-                  {currentUser?.displayName?.charAt(0) || 'U'}
+                  {mockUser?.displayName?.charAt(0) || 'U'}
                 </div>
               )}
               
-              <h2 className="text-xl font-semibold text-dark">{currentUser?.displayName || 'User'}</h2>
-              <p className="text-gray-500 text-sm mt-1">{currentUser?.email}</p>
+              <h2 className="text-xl font-semibold text-dark">{mockUser?.displayName || 'User'}</h2>
+              <p className="text-gray-500 text-sm mt-1">{mockUser?.email}</p>
               
-              <button 
-                onClick={logOut}
-                className="mt-6 text-red-500 hover:text-red-700 text-sm font-medium"
-              >
-                Sign Out
-              </button>
+              {/* Sign out button removed as we no longer have authentication */}
             </div>
           </div>
         </div>

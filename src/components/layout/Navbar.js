@@ -1,22 +1,9 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
+import { Link } from 'react-router-dom';
 import { FaBars, FaTimes, FaMagic } from 'react-icons/fa';
 
 const Navbar = () => {
-  const { currentUser, logOut } = useAuth();
-  const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  const handleLogout = async () => {
-    try {
-      await logOut();
-      navigate('/');
-      setIsMenuOpen(false);
-    } catch (error) {
-      console.error('Failed to log out', error);
-    }
-  };
   
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -41,21 +28,18 @@ const Navbar = () => {
           
           {/* Desktop menu */}
           <div className="hidden md:flex items-center space-x-6">            
-            {currentUser ? (
-              <Link 
-                to="/dashboard" 
-                className="bg-gradient-to-r from-accent to-purple-600 text-white px-6 py-2 rounded-full hover:shadow-lg hover:scale-105 transition-all duration-300 font-medium"
-              >
-                Get Started
-              </Link>
-            ) : (
-              <Link 
-                to="/login" 
-                className="bg-gradient-to-r from-accent to-purple-600 text-white px-6 py-2 rounded-full hover:shadow-lg hover:scale-105 transition-all duration-300 font-medium"
-              >
-                Get Started
-              </Link>
-            )}
+            <Link 
+              to="/dashboard" 
+              className="text-textLight hover:text-accent transition-colors"
+            >
+              Dashboard
+            </Link>
+            <Link 
+              to="/caption-generator" 
+              className="bg-gradient-to-r from-accent to-purple-600 text-white px-6 py-2 rounded-full hover:shadow-lg hover:scale-105 transition-all duration-300 font-medium"
+            >
+              Generate Captions
+            </Link>
           </div>
         </div>
         
@@ -63,23 +47,27 @@ const Navbar = () => {
         {isMenuOpen && (
           <div className="md:hidden py-4 border-t border-gray-800">
             <div className="flex flex-col space-y-3">              
-              {currentUser ? (
-                <Link 
-                  to="/dashboard" 
-                  className="text-accent font-medium py-2"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  Get Started
-                </Link>
-              ) : (
-                <Link 
-                  to="/login" 
-                  className="text-accent font-medium py-2"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  Get Started
-                </Link>
-              )}
+              <Link 
+                to="/dashboard" 
+                className="text-accent font-medium py-2"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Dashboard
+              </Link>
+              <Link 
+                to="/caption-generator" 
+                className="text-accent font-medium py-2"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Generate Captions
+              </Link>
+              <Link 
+                to="/song-suggestion" 
+                className="text-accent font-medium py-2"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Song Suggestions
+              </Link>
             </div>
           </div>
         )}

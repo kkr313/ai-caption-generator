@@ -1,13 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
 
 const Dashboard = () => {
-  const { currentUser } = useAuth();
-
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-6 text-dark">Welcome, {currentUser?.displayName || 'User'}!</h1>
+      <h1 className="text-3xl font-bold mb-6 text-dark">Welcome to Caption AI!</h1>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
         <div className="bg-white p-6 rounded-lg shadow-md">
