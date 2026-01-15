@@ -11,7 +11,7 @@
     "aos": "^2.3.4",
     "autoprefixer": "^10.4.17",
     "axios": "^1.6.7",
-    "firebase": "^10.14.1",
+    "firebase": "^12.8.0",
     "framer-motion": "^12.23.12",
     "groq-sdk": "^0.32.0",
     "postcss": "^8.4.35",
