@@ -10,7 +10,7 @@
     "@testing-library/user-event": "^13.5.0",
     "aos": "^2.3.4",
     "autoprefixer": "^10.4.17",
-    "axios": "^1.6.7",
+    "axios": "^1.13.5",
     "firebase": "^10.14.1",
     "framer-motion": "^12.23.12",
     "groq-sdk": "^0.32.0",
